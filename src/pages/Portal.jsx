@@ -7,8 +7,8 @@ export default function Portal() {
   return (
     <div className="portal-shell">
       <div className="portal-inner">
-        <div className="portal-logobox">
-          <img src={logoImg} alt="Eurobond" />
+        <div style={{ display: "inline-block", background: "#fff", borderRadius: 16, padding: "14px 26px", marginBottom: 4 }}>
+          <img src={logoImg} alt="Eurobond" style={{ height: 46, display: "block" }} />
         </div>
         <p className="portal-tag">Order Tracker · Material-wise SAP tracking</p>
 
