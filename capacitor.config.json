@@ -1,0 +1,6 @@
+{
+  "appId": "com.eurobond.tracker",
+  "appName": "Eurobond Tracker",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
