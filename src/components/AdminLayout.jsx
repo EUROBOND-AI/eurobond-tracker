@@ -23,7 +23,7 @@ export default function AdminLayout() {
   const u = auth.user || {};
   const initials = (u.name || "A").split(" ").map(x => x[0]).join("").slice(0, 2).toUpperCase();
 
-  function logout() { auth.clear(); nav("/login", { replace: true }); }
+  function logout() { auth.clear(); nav("/admin/login", { replace: true }); }
 
   return (
     <div className="adm">

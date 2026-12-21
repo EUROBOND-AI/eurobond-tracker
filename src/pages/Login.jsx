@@ -1,28 +1,25 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, ArrowRight } from "lucide-react";
+import { useNavigate, Link } from "react-router-dom";
+import { Eye, EyeOff, ArrowRight, ArrowLeft } from "lucide-react";
 import logoImg from "../assets/logo.jpg";
 import { api, auth } from "../lib/api.js";
 
 export default function Login() {
   const nav = useNavigate();
-  const [tab, setTab] = useState("app");       // 'app' | 'team'
   const [u, setU] = useState("");
   const [p, setP] = useState("");
   const [show, setShow] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const isTeam = tab === "team";
-
   async function submit() {
     if (!u) { setErr("Username enter cheyandi"); return; }
     if (!p) { setErr("Password enter cheyandi"); return; }
     setBusy(true); setErr("");
     try {
-      const r = isTeam ? await api.adminLogin(u.trim(), p) : await api.login(u.trim(), p);
+      const r = await api.login(u.trim(), p);
       auth.set(r.token, r.user);
-      nav(isTeam ? "/admin" : "/", { replace: true });
+      nav("/app", { replace: true });
     } catch (e) {
       setErr(e.message || "Login failed");
       setBusy(false);
@@ -32,15 +29,10 @@ export default function Login() {
   return (
     <div className="mlg">
       <div className="mlg-inner">
+        <Link to="/" className="mlg-back"><ArrowLeft size={15} /> Back to portal</Link>
         <img src={logoImg} alt="Eurobond" className="mlg-logo" />
         <h1 className="mlg-title">Order Tracker</h1>
         <p className="mlg-tag">Track every order, material by material.</p>
-
-        <div className="mlg-seg">
-          <button className={!isTeam ? "on" : ""} onClick={() => { setTab("app"); setErr(""); }}>App User</button>
-          <button className={isTeam ? "on" : ""} onClick={() => { setTab("team"); setErr(""); }}>Admin</button>
-          <span className="mlg-pill" style={{ left: isTeam ? "50%" : "4px" }} />
-        </div>
 
         <div className="mlg-form">
           <input className="mlg-inp" value={u} onChange={e => { setU(e.target.value); setErr(""); }}

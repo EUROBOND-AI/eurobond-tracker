@@ -5,7 +5,7 @@ import { api } from "../lib/api.js";
 export default function Chitra() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState([
-    { role: "model", text: "Hi! Nenu Chitra 👋 Mee order status adagandi — SO number cheppandi (e.g. 44544)." },
+    { role: "model", text: "Hi! Nenu Shradha 👋 Mee order status adagandi — SO number cheppandi (e.g. 44544)." },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,7 +31,7 @@ export default function Chitra() {
 
   return (
     <>
-      <button className="chitra-fab" onClick={() => setOpen(true)} aria-label="Chitra AI">
+      <button className="chitra-fab" onClick={() => setOpen(true)} aria-label="Shradha AI">
         <Bot size={24} />
       </button>
 
@@ -39,7 +39,7 @@ export default function Chitra() {
         <div className="chitra-ov" onClick={() => setOpen(false)}>
           <div className="chitra-panel" onClick={e => e.stopPropagation()}>
             <div className="chitra-head">
-              <div className="chitra-title"><Sparkles size={18} /> Chitra AI</div>
+              <div className="chitra-title"><Sparkles size={18} /> Shradha AI</div>
               <button onClick={() => setOpen(false)}><X size={20} /></button>
             </div>
             <div className="chitra-body">

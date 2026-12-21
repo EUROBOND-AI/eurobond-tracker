@@ -10,7 +10,7 @@ export default function Shell({ children }) {
   const u = auth.user || {};
   const initials = (u.name || "U").split(" ").map(x => x[0]).join("").slice(0, 2).toUpperCase();
 
-  function logout() { auth.clear(); nav("/login", { replace: true }); }
+  function logout() { auth.clear(); nav("/", { replace: true }); }
 
   return (
     <>
@@ -25,7 +25,7 @@ export default function Shell({ children }) {
       {children}
 
       <nav className="bnav">
-        <Link to="/" className={loc.pathname === "/" ? "active" : ""}><Search /><span>Track</span></Link>
+        <Link to="/app" className={loc.pathname === "/app" ? "active" : ""}><Search /><span>Track</span></Link>
         {auth.isAdmin && <Link to="/admin" className={loc.pathname === "/admin" ? "active" : ""}><Shield /><span>Admin</span></Link>}
       </nav>
 
