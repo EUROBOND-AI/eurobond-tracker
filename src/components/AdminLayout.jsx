@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, Search, Boxes, Users, ScrollText,
-  LogOut, Menu, X, Bot
+  LogOut, Menu, X
 } from "lucide-react";
 import logoImg from "../assets/logo.jpg";
 import { auth } from "../lib/api.js";
+import Chitra from "./Chitra.jsx";
 
 const NAV = [
   { to: "/admin", end: true, icon: <LayoutDashboard size={18} />, label: "Dashboard" },
@@ -42,7 +43,6 @@ export default function AdminLayout() {
           ))}
         </div>
         <div className="adm-side-foot">
-          <button className="adm-ai"><Bot size={18} /> Chitra AI <span className="soon">soon</span></button>
           <button className="adm-logout" onClick={logout}><LogOut size={17} /> Logout</button>
         </div>
       </aside>
@@ -59,6 +59,7 @@ export default function AdminLayout() {
           <Outlet />
         </main>
       </div>
+      <Chitra />
     </div>
   );
 }

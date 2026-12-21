@@ -32,6 +32,7 @@ export const api = {
   me:    () => req("/auth.php?action=me"),
   trackOrder: (so) => req("/track.php?action=order&so="+encodeURIComponent(so)),
   recent: () => req("/track.php?action=recent"),
+  chitra: (message,history=[]) => req("/chitra.php",{method:"POST",body:{message,history}}),
   // admin - dashboard / orders / masters
   dashboard:  () => req("/admin.php?action=dashboard"),
   ordersList: (f={}) => req("/admin.php?action=orders&"+new URLSearchParams(f).toString()),

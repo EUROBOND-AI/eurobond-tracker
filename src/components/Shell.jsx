@@ -1,7 +1,8 @@
 import React from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
-import { Search, Shield, LogOut, Bot } from "lucide-react";
+import { Search, Shield, LogOut } from "lucide-react";
 import { auth } from "../lib/api.js";
+import Chitra from "./Chitra.jsx";
 
 export default function Shell({ children }) {
   const nav = useNavigate();
@@ -27,6 +28,8 @@ export default function Shell({ children }) {
         <Link to="/" className={loc.pathname === "/" ? "active" : ""}><Search /><span>Track</span></Link>
         {auth.isAdmin && <Link to="/admin" className={loc.pathname === "/admin" ? "active" : ""}><Shield /><span>Admin</span></Link>}
       </nav>
+
+      <Chitra />
     </>
   );
 }
