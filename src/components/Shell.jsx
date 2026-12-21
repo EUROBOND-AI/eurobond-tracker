@@ -14,7 +14,7 @@ export default function Shell({ children }) {
 
   return (
     <>
-      <div className="topbar">
+      <div className="app-topbar">
         <div className="tb-logo">EUROBOND<small>ORDER TRACKER</small></div>
         <div className="tb-right">
           <div className="avatar" title={u.name}>{initials}</div>
