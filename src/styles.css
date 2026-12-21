@@ -197,7 +197,7 @@ input.fi:focus,select.fi:focus{border-color:var(--blue2)}
 .adm{display:flex;min-height:100vh;background:#f6f8fc}
 .adm-side{width:240px;background:linear-gradient(180deg,#14203a,#1b3a66 70%,#1b4b8a);color:#fff;display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;transition:transform .25s}
 .adm-brand{padding:20px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
-.adm-brand img{height:30px;filter:brightness(0) invert(1);opacity:.95}
+.adm-brand img{height:30px;background:#fff;padding:5px 9px;border-radius:8px}
 .adm-x{display:none;background:none;border:none;color:#fff}
 .adm-nav{flex:1;padding:14px 10px;overflow-y:auto}
 .adm-link{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:11px;color:rgba(255,255,255,.8);font-size:14px;font-weight:600;margin-bottom:4px;transition:.2s;text-decoration:none}
