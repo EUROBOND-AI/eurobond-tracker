@@ -32,7 +32,13 @@ export const api = {
   me:    () => req("/auth.php?action=me"),
   trackOrder: (so) => req("/track.php?action=order&so="+encodeURIComponent(so)),
   recent: () => req("/track.php?action=recent"),
-  // admin
+  // admin - dashboard / orders / masters
+  dashboard:  () => req("/admin.php?action=dashboard"),
+  ordersList: (f={}) => req("/admin.php?action=orders&"+new URLSearchParams(f).toString()),
+  customers:  (q="") => req("/admin.php?action=customers&q="+encodeURIComponent(q)),
+  items:      (q="") => req("/admin.php?action=items&q="+encodeURIComponent(q)),
+  logs:       () => req("/admin.php?action=logs"),
+  // admin - users
   usersList:  () => req("/users.php?action=list"),
   userAdd:    (u) => req("/users.php?action=add",{method:"POST",body:u}),
   userUpdate: (u) => req("/users.php?action=update",{method:"POST",body:u}),
