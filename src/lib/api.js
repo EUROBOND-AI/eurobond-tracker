@@ -28,6 +28,7 @@ async function req(path, { method="GET", body=null } = {}){
 
 export const api = {
   login: (username,password) => req("/auth.php?action=login",{method:"POST",body:{username,password}}),
+  adminLogin: (username,password) => req("/auth.php?action=admin_login",{method:"POST",body:{username,password}}),
   me:    () => req("/auth.php?action=me"),
   trackOrder: (so) => req("/track.php?action=order&so="+encodeURIComponent(so)),
   recent: () => req("/track.php?action=recent"),
